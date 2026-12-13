@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://dnibc3klxxaov"]
+
+[ext_resource type="Theme" uid="uid://brs52lxwforl1" path="res://theme/material3_theme.tres" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://cui620owqwy0j" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="FontFile" uid="uid://b321xr8ada53m" path="res://addons/chromatica/fonts/roboto/Roboto-Medium.ttf" id="3_h2yge"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(0.19506925, 0.21521798, 0.23536971, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+corner_detail = 9
+shadow_size = 21
+
+[node name="Control" type="Control" unique_id=2019117098]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_0xm2m")
+script = ExtResource("1_ig7tw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=275814195]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_0xm2m")
+color = Color(0.07058824, 0.078431375, 0.09411765, 1)
+
+[node name="PanelContainer" type="TabContainer" parent="." unique_id=1590012667]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 21.0
+offset_bottom = 184.0
+grow_horizontal = 2
+theme = ExtResource("1_0xm2m")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1bvp3")
+
+[node name="labelcontainer" type="MarginContainer" parent="." unique_id=311228114]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 77
+
+[node name="Label" type="Label" parent="labelcontainer" unique_id=999140978]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_h2yge")
+theme_override_font_sizes/font_size = 45
+text = "Not So Great Nibble Counter"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1962509663]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 360
+theme_override_constants/margin_right = 150
+theme_override_constants/margin_bottom = 1020
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=14719046]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=2120547686]
+layout_mode = 2
+size_flags_vertical = 3
+draw_focus_border = true
+vertical_scroll_mode = 2
+tile_scroll_hint = true
+
+[node name="nibblesinthefile" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1383015833]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_font_sizes/normal_font_size = 42
+fit_content = true
+scroll_following_visible_characters = true
+context_menu_enabled = true
+selection_enabled = true
+
+[node name="bottomnavmargincontainer" type="MarginContainer" parent="." unique_id=1150971904]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -168.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="bottomnav" type="HBoxContainer" parent="bottomnavmargincontainer" unique_id=1992996009]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 56
+alignment = 1
+
+[node name="selectfile" type="Button" parent="bottomnavmargincontainer/bottomnav" unique_id=2021037319]
+custom_minimum_size = Vector2(161.11, 114.505)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 33
+text = "select
+"
+
+[node name="title" type="Label" parent="bottomnavmargincontainer/bottomnav" unique_id=813001006]
+custom_minimum_size = Vector2(161.11, 114.505)
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="nibble" type="Button" parent="bottomnavmargincontainer/bottomnav" unique_id=1194286167]
+custom_minimum_size = Vector2(161.11, 114.505)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"TonalButton"
+theme_override_font_sizes/font_size = 33
+text = "nibble
+"
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1999235349]
+title = "Open a File"
+file_mode = 0
+access = 2
+use_native_dialog = true
+
+[connection signal="pressed" from="bottomnavmargincontainer/bottomnav/selectfile" to="." method="_on_selectfile_pressed"]
+[connection signal="pressed" from="bottomnavmargincontainer/bottomnav/nibble" to="." method="_on_nibble_pressed"]
+[connection signal="canceled" from="FileDialog" to="." method="_on_file_dialog_canceled"]
+[connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]
